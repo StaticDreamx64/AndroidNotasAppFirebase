@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base. Los colores cambian solos en modo oscuro (values-night/colors.xml). -->
+    <style name="Base.Theme.AppFirebase" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+    </style>
+
+    <style name="Theme.AppFirebase" parent="Base.Theme.AppFirebase" />
+</resources>

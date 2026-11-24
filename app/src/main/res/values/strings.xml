@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">Mis Tareas</string>
+
+    <!-- Login / Registro -->
+    <string name="login_titulo">Bienvenido</string>
+    <string name="login_subtitulo">Inicia sesión para ver tus tareas</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_subtitulo">Regístrate con tu correo y una contraseña</string>
+    <string name="correo">Correo electrónico</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="confirmar_contrasena">Repetir contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="registrarme">Registrarme</string>
+    <string name="ir_a_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="ir_a_login">¿Ya tienes cuenta? Inicia sesión</string>
+
+    <!-- Principal -->
+    <string name="mis_tareas">Mis tareas</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="nueva_tarea">Nueva tarea</string>
+    <string name="editar_tarea">Editar tarea</string>
+    <string name="resumen">%1$s · %2$d pendientes de %3$d</string>
+    <string name="sin_tareas">Aún no tienes tareas.\nToca «Nueva tarea» para crear la primera.</string>
+
+    <!-- Diálogos -->
+    <string name="titulo">Título</string>
+    <string name="descripcion">Descripción (opcional)</string>
+    <string name="prioridad">Prioridad</string>
+    <string name="alta">Alta</string>
+    <string name="media">Media</string>
+    <string name="baja">Baja</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="eliminar_titulo">¿Eliminar tarea?</string>
+    <string name="eliminar_mensaje">Se eliminará «%1$s». Esta acción no se puede deshacer.</string>
+    <string name="cd_eliminar">Eliminar tarea</string>
+    <string name="cd_completada">Marcar como completada</string>
+</resources>

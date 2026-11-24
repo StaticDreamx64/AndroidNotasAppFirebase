@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "520402379761",
+    "project_id": "androidnotta",
+    "storage_bucket": "androidnotta.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:520402379761:android:7e97e1ae14d66c5e775a50",
+        "android_client_info": {
+          "package_name": "com.devst.appfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlLNUJv9nD-umnp5uWEEPF6fV-andHcPs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

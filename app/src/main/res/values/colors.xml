@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores de la marca (tema claro) -->
+    <color name="brand_primary">#00796B</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#B2DFDB</color>
+    <color name="brand_on_primary_container">#00201C</color>
+
+    <!-- Prioridades -->
+    <color name="prioridad_alta">#D32F2F</color>
+    <color name="prioridad_media">#F9A825</color>
+    <color name="prioridad_baja">#388E3C</color>
+</resources>
