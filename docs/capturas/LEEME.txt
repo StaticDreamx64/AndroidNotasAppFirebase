@@ -1,0 +1,5 @@
+Guarda aqui las capturas de pantalla de la app (PNG) con estos nombres:
+  01_login.png   02_tareas.png   03_nueva_tarea_ubicacion.png
+  04_mapa.png    05_notas.png    06_editor_nota.png
+Para tomarlas: en el emulador, boton de camara de la barra lateral; en Android Studio, Logcat > icono de camara.
+Despues borra este archivo.

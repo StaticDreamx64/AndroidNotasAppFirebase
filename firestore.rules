@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore para la app "Mis Tareas".
+// Se pegan en: Firebase Console > Firestore Database > Reglas > Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada tarea tiene un campo "uid" con el dueño. Solo ese usuario puede tocarla.
+    match /tareas/{tareaId} {
+
+      // La ubicación es opcional: puede no estar, ser null o ser un número en rango válido
+      function ubicacionValida() {
+        let d = request.resource.data;
+        return (!('latitud' in d) || d.latitud == null
+                  || (d.latitud is number && d.latitud >= -90 && d.latitud <= 90))
+          && (!('longitud' in d) || d.longitud == null
+                  || (d.longitud is number && d.longitud >= -180 && d.longitud <= 180));
+      }
+
+      // Datos válidos para una tarea (se reutiliza en crear y actualizar)
+      function datosValidos() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['titulo', 'descripcion', 'prioridad', 'completada', 'uid', 'creadaEn',
+                                 'latitud', 'longitud'])
+          && d.titulo is string && d.titulo.size() >= 3 && d.titulo.size() <= 60
+          && d.descripcion is string && d.descripcion.size() <= 200
+          && d.prioridad in ['Alta', 'Media', 'Baja']
+          && d.completada is bool
+          && ubicacionValida();
+      }
+
+      // Leer: solo el dueño (también aplica a las consultas con where("uid", ==, miUid))
+      allow read: if request.auth != null
+                  && resource.data.uid == request.auth.uid;
+
+      // Crear: hay que estar autenticado y la tarea debe quedar a nombre de uno mismo
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && datosValidos();
+
+      // Actualizar: solo el dueño y no puede cambiar el dueño de la tarea
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == resource.data.uid
+                    && datosValidos();
+
+      // Eliminar: solo el dueño
+      allow delete: if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+    }
+
+    // Todo lo demás queda bloqueado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

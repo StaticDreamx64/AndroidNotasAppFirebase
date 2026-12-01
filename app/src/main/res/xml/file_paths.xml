@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que el FileProvider puede compartir con otras apps (la cámara escribe aquí) -->
+<paths>
+    <files-path name="fotos" path="fotos/" />
+    <cache-path name="exportes" path="exportes/" />
+</paths>
