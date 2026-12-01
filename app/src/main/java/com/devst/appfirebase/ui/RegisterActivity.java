@@ -105,6 +105,10 @@ public class RegisterActivity extends AppCompatActivity {
         tilConfirmar.setError(errorConfirmar);
 
         if (errorEmail == null && errorPassword == null && errorConfirmar == null) {
+            if (!UiUtils.hayConexion(this)) {
+                Toast.makeText(this, R.string.sin_conexion, Toast.LENGTH_LONG).show();
+                return;
+            }
             viewModel.registrar(email, password);
         }
     }

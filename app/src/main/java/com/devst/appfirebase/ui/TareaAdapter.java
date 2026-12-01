@@ -29,6 +29,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         void onCambiarEstado(Tarea tarea, boolean completada);
         void onEditar(Tarea tarea);
         void onEliminar(Tarea tarea);
+        void onMas(View anchor, Tarea tarea); // menú con acciones (compartir, calendario, correo, mapa)
     }
 
     private final List<Tarea> tareas = new ArrayList<>();
@@ -66,7 +67,11 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
             h.tvDescripcion.setText(descripcion);
         }
 
-        h.tvPrioridad.setText("Prioridad: " + tarea.getPrioridad());
+        String textoPrioridad = "Prioridad: " + tarea.getPrioridad();
+        if (tarea.tieneUbicacion()) {
+            textoPrioridad += " · " + h.itemView.getContext().getString(R.string.con_ubicacion);
+        }
+        h.tvPrioridad.setText(textoPrioridad);
         h.barraPrioridad.setBackgroundColor(
                 ContextCompat.getColor(h.itemView.getContext(), colorDe(tarea.getPrioridad())));
 
@@ -87,6 +92,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
 
         h.itemView.setOnClickListener(v -> listener.onEditar(tarea));
         h.btnEliminar.setOnClickListener(v -> listener.onEliminar(tarea));
+        h.btnMas.setOnClickListener(v -> listener.onMas(v, tarea));
     }
 
     @Override
@@ -104,7 +110,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         final View barraPrioridad;
         final CheckBox cbCompletada;
         final TextView tvTitulo, tvDescripcion, tvPrioridad;
-        final ImageButton btnEliminar;
+        final ImageButton btnEliminar, btnMas;
 
         TareaViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -114,6 +120,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
             tvDescripcion = itemView.findViewById(R.id.tvDescripcion);
             tvPrioridad = itemView.findViewById(R.id.tvPrioridad);
             btnEliminar = itemView.findViewById(R.id.btnEliminar);
+            btnMas = itemView.findViewById(R.id.btnMas);
         }
     }
 }

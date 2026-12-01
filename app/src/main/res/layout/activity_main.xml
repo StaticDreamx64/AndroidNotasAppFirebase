@@ -19,6 +19,15 @@
             app:menu="@menu/menu_main"
             app:title="@string/mis_tareas" />
 
+        <!-- Progreso de la exportación a CSV (se muestra solo mientras el hilo trabaja) -->
+        <ProgressBar
+            android:id="@+id/progresoExportar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tvResumen"
             android:layout_width="match_parent"

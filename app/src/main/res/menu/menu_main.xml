@@ -2,6 +2,25 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_notas"
+        android:icon="@drawable/ic_note"
+        android:title="@string/notas_locales"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_mapa"
+        android:icon="@drawable/ic_map"
+        android:title="@string/mapa_tareas"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_exportar"
+        android:title="@string/exportar_csv"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_luz"
+        android:checkable="true"
+        android:title="@string/modo_luz"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_logout"
         android:icon="@drawable/ic_logout"
         android:title="@string/cerrar_sesion"

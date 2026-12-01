@@ -3,6 +3,20 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" /><!-- Permiso de internet (Firebase) -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /><!-- Ver el estado de la red -->
+    <!-- GPS: ubicación precisa y aproximada (se piden al usuario en tiempo de ejecución) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- La cámara es opcional: la app funciona en equipos sin cámara -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.light"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -32,6 +46,32 @@
         <activity
             android:name=".ui.MainActivity"
             android:exported="false" />
+
+        <!-- Notas locales (SQLite) y su editor -->
+        <activity
+            android:name=".ui.NotasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.NotaEditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Mapa (OpenStreetMap) con las tareas que tienen ubicación -->
+        <activity
+            android:name=".ui.MapaActivity"
+            android:exported="false" />
+
+        <!-- FileProvider: permite que la app de cámara guarde la foto en una carpeta privada de esta app -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

@@ -36,4 +36,55 @@
     <string name="eliminar_mensaje">Se eliminará «%1$s». Esta acción no se puede deshacer.</string>
     <string name="cd_eliminar">Eliminar tarea</string>
     <string name="cd_completada">Marcar como completada</string>
+
+    <!-- Notas locales (SQLite) -->
+    <string name="notas_locales">Notas locales</string>
+    <string name="nueva_nota">Nueva nota</string>
+    <string name="editar_nota">Editar nota</string>
+    <string name="sin_notas">Aún no tienes notas.\nToca «Nueva nota» para crear la primera.</string>
+    <string name="resumen_categoria">Categoría</string>
+    <string name="resumen_notas">Notas</string>
+    <string name="resumen_importancia">Import. prom.</string>
+    <string name="contenido">Contenido (opcional)</string>
+    <string name="categoria">Categoría</string>
+    <string name="importancia">Importancia</string>
+    <string name="tomar_foto">Tomar foto</string>
+    <string name="elegir_foto">Galería</string>
+    <string name="quitar_foto">Quitar foto</string>
+    <string name="cd_foto">Foto de la nota</string>
+    <string name="cd_atras">Volver</string>
+    <string name="cd_mas">Más acciones</string>
+    <string name="cd_eliminar_nota">Eliminar nota</string>
+    <string name="eliminar_nota_titulo">¿Eliminar nota?</string>
+    <string name="eliminar_nota_mensaje">Se eliminará «%1$s» de este dispositivo. Esta acción no se puede deshacer.</string>
+    <string name="compartir">Compartir</string>
+    <string name="agendar">Agendar en el calendario</string>
+    <string name="enviar_correo">Enviar por correo</string>
+    <string name="sin_conexion_aviso">Sin conexión a internet: el cambio se enviará cuando vuelva la conexión</string>
+    <string name="sin_conexion">Sin conexión a internet</string>
+
+    <string-array name="categorias">
+        <item>Personal</item>
+        <item>Estudio</item>
+        <item>Trabajo</item>
+        <item>Otro</item>
+    </string-array>
+
+    <!-- Exportar, sensor y audio -->
+    <string name="exportar_csv">Exportar a CSV</string>
+    <string name="modo_luz">Modo oscuro automático (sensor de luz)</string>
+    <string name="sin_sensor_luz">Este dispositivo no tiene sensor de luz</string>
+    <string name="exportacion_lista">Exportación lista</string>
+
+    <!-- Ubicación (GPS) y mapa -->
+    <string name="mapa_tareas">Mapa de tareas</string>
+    <string name="usar_ubicacion">Usar mi ubicación</string>
+    <string name="quitar_ubicacion">Quitar</string>
+    <string name="sin_ubicacion">Sin ubicación</string>
+    <string name="obteniendo_ubicacion">Obteniendo ubicación…</string>
+    <string name="ubicacion_guardada">Ubicación: %1$s</string>
+    <string name="con_ubicacion">📍 Con ubicación</string>
+    <string name="ver_en_maps">Ver en el mapa</string>
+    <string name="permiso_ubicacion_denegado">Sin el permiso de ubicación no se puede guardar el lugar de la tarea</string>
+    <string name="sin_tareas_ubicadas">Ninguna tarea tiene ubicación. Edita una tarea y toca «Usar mi ubicación»</string>
 </resources>

@@ -103,6 +103,10 @@ public class LoginActivity extends AppCompatActivity {
         tilPassword.setError(errorPassword);
 
         if (errorEmail == null && errorPassword == null) {
+            if (!UiUtils.hayConexion(this)) {
+                Toast.makeText(this, R.string.sin_conexion, Toast.LENGTH_LONG).show();
+                return;
+            }
             viewModel.iniciarSesion(email, password);
         }
     }

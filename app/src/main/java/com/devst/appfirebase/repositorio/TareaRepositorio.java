@@ -69,11 +69,13 @@ public class TareaRepositorio {
 
     // UPDATE: update() modifica solo los campos indicados (no pisa uid ni creadaEn)
     public void actualizar(String id, String titulo, String descripcion, String prioridad,
-                           MutableLiveData<String> mensaje) {
+                           Double latitud, Double longitud, MutableLiveData<String> mensaje) {
         Map<String, Object> cambios = new HashMap<>();
         cambios.put("titulo", titulo);
         cambios.put("descripcion", descripcion);
         cambios.put("prioridad", prioridad);
+        cambios.put("latitud", latitud);   // null = la tarea queda sin ubicación
+        cambios.put("longitud", longitud);
 
         db.collection(COLLECTION_NAME).document(id)
                 .update(cambios)

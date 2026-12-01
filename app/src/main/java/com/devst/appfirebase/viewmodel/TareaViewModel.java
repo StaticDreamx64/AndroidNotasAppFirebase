@@ -60,10 +60,24 @@ public class TareaViewModel extends ViewModel {
 
     // --- Validaciones (devuelven el texto del error o null si está todo bien) ---
 
-    public String validarTitulo(String titulo) {
+    // idExcluido = ID de la tarea que se está editando (null si es una tarea nueva),
+    // para que no se compare consigo misma al buscar títulos repetidos.
+    public String validarTitulo(String titulo, String idExcluido) {
         if (titulo == null || titulo.trim().isEmpty()) return "El título es obligatorio";
         if (titulo.trim().length() < TITULO_MIN) return "Mínimo " + TITULO_MIN + " caracteres";
         if (titulo.trim().length() > TITULO_MAX) return "Máximo " + TITULO_MAX + " caracteres";
+
+        // Duplicados: no puede haber dos tareas del usuario con el mismo título
+        List<Tarea> actuales = tareas.getValue();
+        if (actuales != null) {
+            for (Tarea otra : actuales) {
+                boolean esLaMisma = idExcluido != null && idExcluido.equals(otra.getId());
+                if (!esLaMisma && otra.getTitulo() != null
+                        && otra.getTitulo().trim().equalsIgnoreCase(titulo.trim())) {
+                    return "Ya existe una tarea con ese título";
+                }
+            }
+        }
         return null;
     }
 
@@ -74,27 +88,40 @@ public class TareaViewModel extends ViewModel {
         return null;
     }
 
+    // La ubicación es opcional, pero si viene debe tener las dos coordenadas y estar en rango
+    private boolean ubicacionValida(Double latitud, Double longitud) {
+        if (latitud == null && longitud == null) return true;
+        if (latitud == null || longitud == null) return false;
+        return latitud >= -90 && latitud <= 90 && longitud >= -180 && longitud <= 180;
+    }
+
     // --- Operaciones CRUD que llama la Vista ---
 
-    public void crearTarea(String titulo, String descripcion, String prioridad) {
+    public void crearTarea(String titulo, String descripcion, String prioridad,
+                           Double latitud, Double longitud) {
         if (uid == null) {
             mensaje.setValue("Error: no hay un usuario conectado");
             return;
         }
-        if (validarTitulo(titulo) != null || validarDescripcion(descripcion) != null) {
+        if (validarTitulo(titulo, null) != null || validarDescripcion(descripcion) != null
+                || !ubicacionValida(latitud, longitud)) {
             mensaje.setValue("Error: revisa los datos de la tarea");
             return;
         }
         Tarea tarea = new Tarea(titulo.trim(), descripcion.trim(), prioridad, uid);
+        tarea.setLatitud(latitud);
+        tarea.setLongitud(longitud);
         repositorio.crear(tarea, mensaje);
     }
 
-    public void actualizarTarea(String id, String titulo, String descripcion, String prioridad) {
-        if (validarTitulo(titulo) != null || validarDescripcion(descripcion) != null) {
+    public void actualizarTarea(String id, String titulo, String descripcion, String prioridad,
+                                Double latitud, Double longitud) {
+        if (validarTitulo(titulo, id) != null || validarDescripcion(descripcion) != null
+                || !ubicacionValida(latitud, longitud)) {
             mensaje.setValue("Error: revisa los datos de la tarea");
             return;
         }
-        repositorio.actualizar(id, titulo.trim(), descripcion.trim(), prioridad, mensaje);
+        repositorio.actualizar(id, titulo.trim(), descripcion.trim(), prioridad, latitud, longitud, mensaje);
     }
 
     public void cambiarEstado(String id, boolean completada) {

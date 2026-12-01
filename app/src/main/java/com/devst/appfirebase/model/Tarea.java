@@ -15,6 +15,7 @@ import java.util.Date;
  *  - completada  (boolean) false = pendiente, true = hecha
  *  - uid         (String)  UID del usuario dueño (viene de Firebase Authentication)
  *  - creadaEn    (Date)    fecha de creación (la pone el servidor)
+ *  - latitud, longitud (Double) ubicación GPS opcional (null si la tarea no tiene)
  */
 public class Tarea {
 
@@ -27,6 +28,10 @@ public class Tarea {
     private String prioridad;
     private boolean completada;
     private String uid;
+
+    // Ubicación opcional: Double (con mayúscula) permite guardar null cuando no hay ubicación
+    private Double latitud;
+    private Double longitud;
 
     // Si es null al guardar, Firestore pone la hora del servidor.
     @ServerTimestamp
@@ -62,6 +67,15 @@ public class Tarea {
 
     public String getUid() { return uid; }
     public void setUid(String uid) { this.uid = uid; }
+
+    public Double getLatitud() { return latitud; }
+    public void setLatitud(Double latitud) { this.latitud = latitud; }
+
+    public Double getLongitud() { return longitud; }
+    public void setLongitud(Double longitud) { this.longitud = longitud; }
+
+    // No es un getter (no empieza con get/is), así que Firestore no lo guarda como campo
+    public boolean tieneUbicacion() { return latitud != null && longitud != null; }
 
     public Date getCreadaEn() { return creadaEn; }
     public void setCreadaEn(Date creadaEn) { this.creadaEn = creadaEn; }
